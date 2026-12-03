@@ -12,6 +12,7 @@ struct AmberGlassApp: App {
         Window("Amber Glass", id: "palette") {
             ControlPanel()
                 .environmentObject(store)
+                .background(WindowLevelSetter(level: .controlPanel))
         }
         .windowResizability(.contentSize)
         .windowStyle(.hiddenTitleBar)
@@ -32,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             HotKey(keyCode: kVK_ANSI_Z, modifiers: HotKey.controlOptionShiftCommand) { store.undo() },
             HotKey(keyCode: kVK_Delete, modifiers: HotKey.controlOptionShiftCommand) { store.clearAll() },
         ])
+        Self.raiseControlWindows()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -40,6 +42,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
+    }
+
+    /// Keeps the SwiftUI palette above amber panes (which live at `.tintPane`).
+    @MainActor
+    static func raiseControlWindows() {
+        for window in NSApp.windows where window.title == "Amber Glass" {
+            window.level = .controlPanel
+            window.hidesOnDeactivate = false
+            window.collectionBehavior.insert([.canJoinAllSpaces, .fullScreenAuxiliary])
+        }
     }
 }
 
@@ -57,6 +69,7 @@ private struct MenuContent: View {
         Button("Show Controls…") {
             openWindow(id: "palette")
             NSApp.activate(ignoringOtherApps: true)
+            AppDelegate.raiseControlWindows()
         }
         Divider()
         Button("Quit Amber Glass") { NSApp.terminate(nil) }

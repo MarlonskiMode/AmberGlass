@@ -145,6 +145,8 @@ final class AmberStore: ObservableObject, DrawingHost {
         let window = AmberPaneWindow(frame: pane.frame, settings: settings)
         windows[pane.id] = window
         window.orderFrontRegardless()
+        // Panes order front at overlay level; reassert the palette stays above them.
+        AppDelegate.raiseControlWindows()
         if canCapture { startCapture(window) }
     }
 

@@ -1,7 +1,10 @@
 import AppKit
 
 public extension NSWindow.Level {
+    /// Amber panes sit here so they cover normal apps.
     static let tintPane = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.overlayWindow)))
+    /// Controls stay above panes but under the drag-to-draw overlay.
+    static let controlPanel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.overlayWindow)) + 1)
     static let drawingOverlay = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.screenSaverWindow)))
 }
 
