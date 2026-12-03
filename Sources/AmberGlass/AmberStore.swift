@@ -3,7 +3,7 @@ import GlassKit
 import ScreenCaptureKit
 import SwiftUI
 
-struct AmberPane: Codable, Identifiable, Equatable {
+struct AmberPane: Identifiable, Equatable {
     var id = UUID()
     var frame: CGRect
 }
@@ -16,7 +16,6 @@ final class AmberStore: ObservableObject, DrawingHost {
         static let brightness = "brightness"
         static let contrast = "contrast"
         static let tone = "tone"
-        static let panes = "panes"
     }
 
     private let defaults = UserDefaults.standard
@@ -110,13 +109,6 @@ final class AmberStore: ObservableObject, DrawingHost {
 
     // MARK: Panes
 
-    func restore() {
-        guard let data = defaults.data(forKey: Keys.panes),
-              let saved = try? JSONDecoder().decode([AmberPane].self, from: data) else { return }
-        panes = saved
-        saved.forEach(show)
-    }
-
     func addPane(frame: CGRect) {
         if !canCapture { probeCaptureAccess() }
         var frame = frame.integral
@@ -126,13 +118,11 @@ final class AmberStore: ObservableObject, DrawingHost {
         let pane = AmberPane(frame: frame)
         panes.append(pane)
         show(pane)
-        savePanes()
     }
 
     func remove(_ id: UUID) {
         panes.removeAll { $0.id == id }
         windows.removeValue(forKey: id)?.close()
-        savePanes()
     }
 
     func removePane(at screenPoint: CGPoint) {
@@ -149,7 +139,6 @@ final class AmberStore: ObservableObject, DrawingHost {
         windows.values.forEach { $0.close() }
         windows.removeAll()
         panes.removeAll()
-        savePanes()
     }
 
     private func show(_ pane: AmberPane) {
@@ -174,12 +163,6 @@ final class AmberStore: ObservableObject, DrawingHost {
     private func pushSettings() {
         let settings = settings
         windows.values.forEach { $0.update(settings) }
-    }
-
-    private func savePanes() {
-        if let data = try? JSONEncoder().encode(panes) {
-            defaults.set(data, forKey: Keys.panes)
-        }
     }
 
     // MARK: Drawing mode

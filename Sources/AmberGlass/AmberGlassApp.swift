@@ -26,13 +26,16 @@ struct AmberGlassApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let store = AmberStore.shared
-        store.restore()
         store.probeCaptureAccess()
         HotKeys.register([
             HotKey(keyCode: kVK_ANSI_A, modifiers: HotKey.controlOptionCommand) { store.toggleDrawing() },
             HotKey(keyCode: kVK_ANSI_Z, modifiers: HotKey.controlOptionShiftCommand) { store.undo() },
             HotKey(keyCode: kVK_Delete, modifiers: HotKey.controlOptionShiftCommand) { store.clearAll() },
         ])
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        AmberStore.shared.clearAll()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

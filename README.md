@@ -6,7 +6,7 @@ Draw a rectangle on your Mac and everything inside it turns into a live amber di
 - **Live recolor.** Pixels under a pane are captured, desaturated, and mapped from black in the shadows to your chosen amber in the highlights. Video and scrolling update in place. Clicks pass through, so you keep using the apps underneath.
 - **Tone.** A dial moves the highlight color from amber (`#FFB000`) to a deep burnt orange (`#8C2F00`). The readout shows the exact hex.
 - **Brightness and contrast.** Brightness runs from −100 to +100. Contrast runs from 0% to 200%, so it can go both below and above the original. Double-click a dial to reset it. Changes apply immediately to every pane.
-- **Stays put.** Panes and dial settings are saved and come back the next time you open the app. Closing the window leaves the panes up; quit from the menu bar icon.
+- **Fresh start.** Dial settings are saved between launches, while drawn panes clear whenever you quit. Closing the controls window leaves active panes up; quit from the menu bar icon.
 
 ## Shortcuts
 

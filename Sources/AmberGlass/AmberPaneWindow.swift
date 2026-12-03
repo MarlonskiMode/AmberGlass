@@ -20,6 +20,7 @@ final class AmberPaneWindow: NSPanel {
         hasShadow = false
         ignoresMouseEvents = true
         isReleasedWhenClosed = false
+        isRestorable = false
         hidesOnDeactivate = false
         level = .tintPane
         collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
